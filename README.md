@@ -11,40 +11,63 @@
 ▣ Project Structure
 
 ```text
-```text
-3D-ARENA/
-├── .github/
-│   └── workflows/
-├── assets/
-│   └── banner.png
-├── .gitignore
-├── index.html
-├── LICENSE
-├── package-lock.json
-├── package.json
-└── README.md
-```
+*No explicit structure section.*
 ```
 
 ❖ Key Features
 
-- Procedural 3D character and creature models constructed with articulated procedural skeletal animation.
-- Souls-like action combat engine featuring 3-hit combos, charged heavy attacks, directional dodge rolls with invulnerability frames, timed parries, and spellcasting.
-- Three unique boss encounters with distinct attack telegraphs, weak points, and second-phase transformations.
-- 100% procedural sound synthesis engine built with the Web Audio API for metal impacts, dragon roars, and ambient atmospheric effects.
-- Dual input control scheme supporting keyboard/mouse controls and a mobile touchscreen virtual analog stick.
+*List features here.*
 
 ➵ Quick Start
 
-
+*Fast start instructions.*
 
 ⬢ Technologies Used
 
-- **3D Engine & Shaders:** Three.js (r128), WebGL, GLSL Shaders, HTML5 Canvas
-- **UI Styling:** Tailwind CSS, HTML5
-- **Audio:** Web Audio API (procedural synthesis)
+*List tech.*
 
 ➴ System Architecture
+
+```mermaid
+graph TD
+    subgraph CoreLoop ["Render Loop (60 FPS)"]
+        Clock["Three.js\nClock\n/<br/>DeltaTime\n"] --> Update["Update<br/>Subsystems\n\n"]
+        Update --> Render["WebGLRenderer<br/>Pas\n\ns"]
+    end
+
+    subgraph InputState ["Dual Input Manager"]
+        Keyb["Keyboard &<br/>Mouse"] --> InputBus["Input\nAction<br/>Sta\nte"]
+        Touch["Virtual\nTouch<br/>St\nick"] --> InputBus
+        InputBus --> CombatSM["Combat\nState\nMachine<br/>Com\nbo,\nRoll, Parry"]
+    end
+
+    subgraph WorldScene ["Three.js Scene Graph"]
+        Scene["Scene Root"] --> Arena["Suspended<br/>Gothic\\nnArena"]
+        Scene --> Knight["Player\nModel\n&<br/>Skeleton"]
+        Scene --> Bosses["Boss\nMulti-Phase<br/\n>Contro\nllers"]
+        Scene --> FX["Particle\nSystems<br/\n>&\nLighting"]
+    end
+
+    subgraph AudioEngine ["Procedural Web Audio"]
+        CombatSM --> Synth["Oscillator\n&<br/>Noi\nse Synth"]
+        Bosses --> Synth
+        Synth --> Gain["Gain &<br/>Reverb"]
+        Gain --> Destination["Audio\nOutput<br/>Des\ntination\n"]
+    end
+
+    CombatSM --> Knight
+    Update --> CombatSM
+    Update --> Bosses
+    Update --> FX
+```
+
+```mermaid
+flowchart LR
+    Serve["Serve\nStatic\nFiles<br/>&\nOpen\nBrowser"] --> Select["Choose\nBoss\n&<br/>Input\nScheme"]
+    Select --> Combat["Execute\nCombos,<br/>\nDodges &\nParries"]
+    Combat --> Phase2["Trigger\nBoss<br/>Pha\nse 2\nShift"]
+    Phase2 --> Victory["Defeat\nBosses\n&<br/>Clear\nSanctum"]
+```
 
 ```mermaid
 graph TD
@@ -89,12 +112,11 @@ flowchart LR
 
 ⟡ Requirements
 
-- Modern web browser with WebGL support
-- Python 3 or Node.js (for serving static files locally)
+*Specify requirements.*
 
 ▲ Installation
 
-
+*Installation steps.*
 
 ※ Developer
 
