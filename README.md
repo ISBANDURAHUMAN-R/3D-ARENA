@@ -1,47 +1,76 @@
+## About the Project
+
 <p align="center">
-  <img src="assets/banner.png" alt="3D-ARENA Banner" width="100%">
-</p>
 
-# ◈ Eclipse Sanctum — 3D Fantasy Boss Rush
+<a href="https://github.com/ISBANDURAHUMAN-R/3D-ARENA/actions/workflows/ci.yml"><img src="https://github.com/ISBANDURAHUMAN-R/3D-ARENA/actions/workflows/ci.yml/badge.svg" alt="CI"></a>   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>   <img src="https://img.shields.io/badge/Three.js-r128-000000?logo=threedotjs&logoColor=white" alt="Three.js r128">   <img src="https://img.shields.io/badge/WebGL-3D-990000?logo=webgl&logoColor=white" alt="WebGL">   <img src="https://img.shields.io/badge/Web%20Audio-API-4A90E2" alt="Web Audio API">
 
-[![CI](https://github.com/ISBANDURAHUMAN-R/3D-ARENA/actions/workflows/ci.yml/badge.svg)](https://github.com/ISBANDURAHUMAN-R/3D-ARENA/actions/workflows/ci.yml)
+✴︎ About
 
-## ◆ About the Project
-Eclipse Sanctum is a real-time third-person 3D action boss rush game built entirely within the browser using Three.js and WebGL. Players control an armored knight atop a suspended gothic arena beneath an eclipse, engaging in combat encounters against three multi-phase boss adversaries.
+*Provide a concise project description.*
 
-## ❖ Key Features
+▣ Project Structure
+
+```text
+```text
+3D-ARENA/
+├── .github/
+│   └── workflows/
+├── assets/
+│   └── banner.png
+├── .gitignore
+├── index.html
+├── LICENSE
+├── package-lock.json
+├── package.json
+└── README.md
+```
+```
+
+❖ Key Features
+
 - Procedural 3D character and creature models constructed with articulated procedural skeletal animation.
 - Souls-like action combat engine featuring 3-hit combos, charged heavy attacks, directional dodge rolls with invulnerability frames, timed parries, and spellcasting.
 - Three unique boss encounters with distinct attack telegraphs, weak points, and second-phase transformations.
 - 100% procedural sound synthesis engine built with the Web Audio API for metal impacts, dragon roars, and ambient atmospheric effects.
 - Dual input control scheme supporting keyboard/mouse controls and a mobile touchscreen virtual analog stick.
 
-## ◆ System Architecture
+➵ Quick Start
+
+
+
+⬢ Technologies Used
+
+- **3D Engine & Shaders:** Three.js (r128), WebGL, GLSL Shaders, HTML5 Canvas
+- **UI Styling:** Tailwind CSS, HTML5
+- **Audio:** Web Audio API (procedural synthesis)
+
+➴ System Architecture
+
 ```mermaid
 graph TD
-    subgraph CoreLoop ["&nbsp; RequestAnimationFrame Engine (60 FPS) &nbsp;"]
-        Clock["&nbsp; Three.js Clock / &nbsp;<br/>&nbsp; DeltaTime &nbsp;"] --> Update["&nbsp; Update &nbsp;<br/>&nbsp; Subsystems &nbsp;"]
-        Update --> Render["&nbsp; WebGLRenderer &nbsp;<br/>&nbsp; Pass &nbsp;"]
+    subgraph CoreLoop ["Render Loop (60 FPS)"]
+        Clock["Three.js Clock\n/<br/>DeltaTime"] --> Update["Update<br/>Subsystems\n"]
+        Update --> Render["WebGLRenderer<br/>Pas\ns"]
     end
 
-    subgraph InputState ["&nbsp; Dual Input Manager &nbsp;"]
-        Keyb["&nbsp; Keyboard &amp; &nbsp;<br/>&nbsp; Mouse &nbsp;"] --> InputBus["&nbsp; Input Action &nbsp;<br/>&nbsp; State &nbsp;"]
-        Touch["&nbsp; Virtual Touch &nbsp;<br/>&nbsp; Stick &nbsp;"] --> InputBus
-        InputBus --> CombatSM["&nbsp; Combat State Machine &nbsp;<br/>&nbsp; Combo • Roll &nbsp;<br/>&nbsp; Parry • Cast &nbsp;"]
+    subgraph InputState ["Dual Input Manager"]
+        Keyb["Keyboard &<br/>Mouse"] --> InputBus["Input\nAction<br/>State"]
+        Touch["Virtual\nTouch<br/>Stick"] --> InputBus
+        InputBus --> CombatSM["Combat State\nMachine<br/>Combo,\nRoll, Parry"]
     end
 
-    subgraph WorldScene ["&nbsp; Three.js Scene Graph &nbsp;"]
-        Scene["&nbsp; Scene Root &nbsp;"] --> Arena["&nbsp; Suspended &nbsp;<br/>&nbsp; Gothic Arena &nbsp;"]
-        Scene --> Knight["&nbsp; Player Model &amp; &nbsp;<br/>&nbsp; Skeleton &nbsp;"]
-        Scene --> Bosses["&nbsp; Boss Multi-Phase &nbsp;<br/>&nbsp; Controllers &nbsp;"]
-        Scene --> FX["&nbsp; Particle Systems &nbsp;<br/>&nbsp; &amp; Lighting &nbsp;"]
+    subgraph WorldScene ["Three.js Scene Graph"]
+        Scene["Scene Root"] --> Arena["Suspended<br/>Gothic\nArena"]
+        Scene --> Knight["Player Model\n&<br/>Skeleton"]
+        Scene --> Bosses["Boss\nMulti-Phase<br/>Contro\nllers"]
+        Scene --> FX["Particle\nSystems<br/>&\nLighting"]
     end
 
-    subgraph AudioEngine ["&nbsp; Procedural Web Audio API &nbsp;"]
-        CombatSM --> Synth["&nbsp; Oscillator &amp; &nbsp;<br/>&nbsp; Noise Synth &nbsp;"]
+    subgraph AudioEngine ["Procedural Web Audio"]
+        CombatSM --> Synth["Oscillator\n&<br/>Noise Synth"]
         Bosses --> Synth
-        Synth --> Gain["&nbsp; Gain &amp; &nbsp;<br/>&nbsp; Reverb &nbsp;"]
-        Gain --> Destination["&nbsp; Audio Output &nbsp;<br/>&nbsp; Destination &nbsp;"]
+        Synth --> Gain["Gain &<br/>Reverb"]
+        Gain --> Destination["Audio\nOutput<br/>Destination\n"]
     end
 
     CombatSM --> Knight
@@ -50,26 +79,118 @@ graph TD
     Update --> FX
 ```
 
-## ⬢ Technologies Used
-- Three.js (r128)
-- WebGL & GLSL Shaders
-- HTML5 Canvas
-- Tailwind CSS
-- Web Audio API
+```mermaid
+flowchart LR
+    Serve["Serve Static\nFiles<br/>& Open\nBrowser"] --> Select["Choose Boss\n&<br/>Input Scheme"]
+    Select --> Combat["Execute\nCombos,<br/>Dodges &\nParries"]
+    Combat --> Phase2["Trigger\nBoss<br/>Phase 2\nShift"]
+    Phase2 --> Victory["Defeat Bosses\n&<br/>Clear Sanctum"]
+```
 
-## § Requirements
+⟡ Requirements
+
 - Modern web browser with WebGL support
+- Python 3 or Node.js (for serving static files locally)
 
-## ▲ Installation & Execution
+▲ Installation
+
+
+
+※ Developer
+
+**Isbandu Rahuman R.**
+
+## About The Project
+
+Eclipse Sanctum is a real-time third-person 3D action boss rush game built entirely within the browser using Three.js and WebGL. Players control an armored knight atop a suspended gothic arena beneath an eclipse, engaging in combat encounters against three multi-phase boss adversaries.
+
+## System Architecture
+
+```mermaid
+graph TD
+    subgraph CoreLoop ["Render Loop (60 FPS)"]
+        Clock["Three.js Clock /<br/>DeltaTime"] --> Update["Update<br/>Subsystems"]
+        Update --> Render["WebGLRenderer<br/>Pass"]
+    end
+
+    subgraph InputState ["Dual Input Manager"]
+        Keyb["Keyboard &<br/>Mouse"] --> InputBus["Input Action<br/>State"]
+        Touch["Virtual Touch<br/>Stick"] --> InputBus
+        InputBus --> CombatSM["Combat State Machine<br/>Combo, Roll, Parry"]
+    end
+
+    subgraph WorldScene ["Three.js Scene Graph"]
+        Scene["Scene Root"] --> Arena["Suspended<br/>Gothic Arena"]
+        Scene --> Knight["Player Model &<br/>Skeleton"]
+        Scene --> Bosses["Boss Multi-Phase<br/>Controllers"]
+        Scene --> FX["Particle Systems<br/>& Lighting"]
+    end
+
+    subgraph AudioEngine ["Procedural Web Audio"]
+        CombatSM --> Synth["Oscillator &<br/>Noise Synth"]
+        Bosses --> Synth
+        Synth --> Gain["Gain &<br/>Reverb"]
+        Gain --> Destination["Audio Output<br/>Destination"]
+    end
+
+    CombatSM --> Knight
+    Update --> CombatSM
+    Update --> Bosses
+    Update --> FX
+```
+
+## Workflow / Execution Flow
+
+```mermaid
+flowchart LR
+    Serve["Serve Static Files<br/>& Open Browser"] --> Select["Choose Boss &<br/>Input Scheme"]
+    Select --> Combat["Execute Combos,<br/>Dodges & Parries"]
+    Combat --> Phase2["Trigger Boss<br/>Phase 2 Shift"]
+    Phase2 --> Victory["Defeat Bosses &<br/>Clear Sanctum"]
+```
+
+## Setup
+
 ```bash
-# Serve locally using Python
+git clone https://github.com/ISBANDURAHUMAN-R/3D-ARENA.git
+cd 3D-ARENA
+```
+
+## Usage
+
+```bash
+
+## Serve Locally Using Python
+
 python -m http.server 3000
 
-# Or serve using Node.js
-npx serve .
+## Or Serve Using Node.Js
+
+npm start
 ```
+
 Open `http://localhost:3000` in your web browser.
 
-## ※ Developer
-Developer: ISBANDU RAHUMAN R  
+## Testing
+
+The CI workflow (`Build & Asset Validation`) verifies that `index.html` and the Three.js bundle reference are present. No automated unit test suite is configured; verify gameplay manually in a WebGL-enabled browser.
+
+## Future Improvements
+
+- Additional boss encounters and customizable knight loadouts.
+- Persistent speedrun timer and local high-score tracking.
+- Gamepad API support for native controller play.
+
+## Contribution
+
+Contributions are welcome. Fork the repository, create a feature branch, commit your changes, and open a pull request.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+## Developer / Credits
+
+Developer: Isbandu Rahuman R.  
 GitHub: https://github.com/ISBANDURAHUMAN-R
+
