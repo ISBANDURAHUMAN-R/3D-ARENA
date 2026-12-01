@@ -1,75 +1,123 @@
+# ◈ ECLIPSE SANCTUM — 3D Fantasy Boss Rush
+
 <p align="center">
   <img src="assets/banner.png" alt="3D-ARENA Banner" width="100%">
 </p>
 
-# ◈ Eclipse Sanctum — 3D Fantasy Boss Rush
+<p align="center">
+  A browser-based 3D fantasy boss rush featuring intense combat, multi-phase bosses, and a gothic arena beneath an eclipse.
+</p>
 
-[![CI](https://github.com/ISBANDURAHUMAN-R/3D-ARENA/actions/workflows/ci.yml/badge.svg)](https://github.com/ISBANDURAHUMAN-R/3D-ARENA/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://isbandurahuman-r.github.io/3D-ARENA/">
+    <img src="https://img.shields.io/badge/PLAY-LIVE_GAME-DC143C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Play Eclipse Sanctum">
+  </a>
+</p>
 
-## ◆ About the Project
-Eclipse Sanctum is a real-time third-person 3D action boss rush game built entirely within the browser using Three.js and WebGL. Players control an armored knight atop a suspended gothic arena beneath an eclipse, engaging in combat encounters against three multi-phase boss adversaries.
+<p align="center">
+  <a href="https://github.com/ISBANDURAHUMAN-R/3D-ARENA/actions/workflows/ci.yml">
+    <img src="https://github.com/ISBANDURAHUMAN-R/3D-ARENA/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
+  <img src="https://img.shields.io/badge/Three.js-r128-black?style=for-the-badge&logo=threedotjs" alt="Three.js">
+  <img src="https://img.shields.io/badge/WebGL-Graphics-990000?style=for-the-badge" alt="WebGL">
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Web_Audio-API-DC143C?style=for-the-badge" alt="Web Audio API">
+</p> 
+
+---
+
+## ✴︎ About
+
+Eclipse Sanctum is a real-time third-person 3D action boss rush game built entirely in the browser using Three.js and WebGL. Players control an armored knight in a suspended gothic arena beneath an eclipse, facing three multi-phase boss adversaries.
+
+The experience combines skill-based combat, procedural animation, atmospheric visual effects, and synthesized audio to create an immersive fantasy action game.
 
 ## ❖ Key Features
-- Procedural 3D character and creature models constructed with articulated procedural skeletal animation.
-- Souls-like action combat engine featuring 3-hit combos, charged heavy attacks, directional dodge rolls with invulnerability frames, timed parries, and spellcasting.
-- Three unique boss encounters with distinct attack telegraphs, weak points, and second-phase transformations.
-- 100% procedural sound synthesis engine built with the Web Audio API for metal impacts, dragon roars, and ambient atmospheric effects.
-- Dual input control scheme supporting keyboard/mouse controls and a mobile touchscreen virtual analog stick.
 
-## ◆ System Architecture
+- **Procedural 3D Models:** Character and creature models built with articulated procedural skeletal animation.
+- **Action Combat System:** 3-hit combos, charged heavy attacks, directional dodge rolls with invulnerability frames, timed parries, and spellcasting.
+- **Multi-Phase Boss Battles:** Three unique bosses with distinct attack telegraphs, weak points, and second-phase transformations.
+- **Procedural Audio:** Web Audio API synthesis for metal impacts, dragon roars, and atmospheric sound effects.
+- **Dual Input Support:** Keyboard and mouse controls alongside a mobile touchscreen virtual analog stick.
+
+## ➴ System Architecture
+
 ```mermaid
-graph TD
-    subgraph CoreLoop ["&nbsp; RequestAnimationFrame Engine (60 FPS) &nbsp;"]
-        Clock["&nbsp; Three.js Clock / &nbsp;<br/>&nbsp; DeltaTime &nbsp;"] --> Update["&nbsp; Update &nbsp;<br/>&nbsp; Subsystems &nbsp;"]
-        Update --> Render["&nbsp; WebGLRenderer &nbsp;<br/>&nbsp; Pass &nbsp;"]
-    end
+flowchart TD
+    A["User Input"] --> B["Input Manager"]
+    B --> C["Input Action State"]
+    C --> D["Combat State Machine"]
+    D --> E["Player Controller"]
+    D --> F["Combat Actions"]
+    F --> G["Combos, Dodge, Parry & Spells"]
 
-    subgraph InputState ["&nbsp; Dual Input Manager &nbsp;"]
-        Keyb["&nbsp; Keyboard &amp; &nbsp;<br/>&nbsp; Mouse &nbsp;"] --> InputBus["&nbsp; Input Action &nbsp;<br/>&nbsp; State &nbsp;"]
-        Touch["&nbsp; Virtual Touch &nbsp;<br/>&nbsp; Stick &nbsp;"] --> InputBus
-        InputBus --> CombatSM["&nbsp; Combat State Machine &nbsp;<br/>&nbsp; Combo • Roll &nbsp;<br/>&nbsp; Parry • Cast &nbsp;"]
-    end
+    H["Three.js Clock"] --> I["Game Update Loop"]
+    I --> D
+    I --> J["Boss Controllers"]
+    I --> K["Particle Systems & Lighting"]
 
-    subgraph WorldScene ["&nbsp; Three.js Scene Graph &nbsp;"]
-        Scene["&nbsp; Scene Root &nbsp;"] --> Arena["&nbsp; Suspended &nbsp;<br/>&nbsp; Gothic Arena &nbsp;"]
-        Scene --> Knight["&nbsp; Player Model &amp; &nbsp;<br/>&nbsp; Skeleton &nbsp;"]
-        Scene --> Bosses["&nbsp; Boss Multi-Phase &nbsp;<br/>&nbsp; Controllers &nbsp;"]
-        Scene --> FX["&nbsp; Particle Systems &nbsp;<br/>&nbsp; &amp; Lighting &nbsp;"]
-    end
+    J --> L["Boss AI & Attack Phases"]
+    L --> M["Boss Encounters"]
 
-    subgraph AudioEngine ["&nbsp; Procedural Web Audio API &nbsp;"]
-        CombatSM --> Synth["&nbsp; Oscillator &amp; &nbsp;<br/>&nbsp; Noise Synth &nbsp;"]
-        Bosses --> Synth
-        Synth --> Gain["&nbsp; Gain &amp; &nbsp;<br/>&nbsp; Reverb &nbsp;"]
-        Gain --> Destination["&nbsp; Audio Output &nbsp;<br/>&nbsp; Destination &nbsp;"]
-    end
+    E --> N["Three.js Scene Graph"]
+    M --> N
+    K --> N
+    N --> O["WebGL Renderer"]
 
-    CombatSM --> Knight
-    Update --> CombatSM
-    Update --> Bosses
-    Update --> FX
+    D --> P["Procedural Audio Engine"]
+    J --> P
+    P --> Q["Oscillator & Noise Synthesis"]
+    Q --> R["Gain & Reverb"]
+    R --> S["Web Audio Output"]
 ```
 
 ## ⬢ Technologies Used
-- Three.js (r128)
-- WebGL & GLSL Shaders
-- HTML5 Canvas
-- Tailwind CSS
-- Web Audio API
 
-## § Requirements
+- **Three.js (r128)** — 3D rendering and scene management
+- **WebGL & GLSL Shaders** — Hardware-accelerated graphics
+- **HTML5 Canvas** — Browser rendering surface
+- **Tailwind CSS** — Interface styling
+- **Web Audio API** — Procedural sound synthesis
+- **JavaScript ES6+** — Game logic and interaction
+
+## ⟡ Requirements
+
 - Modern web browser with WebGL support
+- Python 3 or Node.js for local development server
+- Keyboard and mouse for desktop controls
+- Touchscreen for mobile controls
 
-## ▲ Installation & Execution
+## ▲ Installation
+
+**1. Clone the repository**
+
 ```bash
-# Serve locally using Python
-python -m http.server 3000
+git clone https://github.com/ISBANDURAHUMAN-R/3D-ARENA.git
+cd 3D-ARENA
+```
 
-# Or serve using Node.js
+**2. Start a local server**
+
+Using Python:
+
+```bash
+python -m http.server 3000
+```
+
+Or using Node.js:
+
+```bash
 npx serve .
 ```
-Open `http://localhost:3000` in your web browser.
+
+**3. Open the game**
+
+Visit `http://localhost:3000` in your browser.
 
 ## ※ Developer
-Developer: ISBANDU RAHUMAN R  
-GitHub: https://github.com/ISBANDURAHUMAN-R
+
+**Created, Developed & Owned by Isbandu Rahuman R**
+
+GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
+
+Eclipse Sanctum is an independently developed browser-based 3D fantasy action game featuring procedural combat, boss encounters, and immersive audiovisual effects.
